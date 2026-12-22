@@ -27,3 +27,18 @@ data class Rapor(
     @SerializedName("toplam_kesinti_sn") val toplamKesintiSn: Double,
     @SerializedName("uptime_yuzde") val uptimeYuzde: Double
 )
+data class GirisIstegi(
+    @SerializedName("kullanici_adi") val kullaniciAdi: String,
+    val parola: String
+)
+
+data class KayitIstegi(
+    @SerializedName("kullanici_adi") val kullaniciAdi: String,
+    val parola: String,
+    @SerializedName("kayit_kodu") val kayitKodu: String
+)
+
+data class KimlikYaniti(
+    val token: String,
+    @SerializedName("kullanici_adi") val kullaniciAdi: String
+)
