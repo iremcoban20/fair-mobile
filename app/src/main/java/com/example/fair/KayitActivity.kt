@@ -18,6 +18,8 @@ class KayitActivity : AppCompatActivity() {
         binding = ActivityKayitBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        Gorunum.kenardanKenaraAyarla(this, binding.ustAlan)
+
         binding.btnKayit.setOnClickListener { kayitOl() }
         binding.txtGirisLink.setOnClickListener { finish() }
     }

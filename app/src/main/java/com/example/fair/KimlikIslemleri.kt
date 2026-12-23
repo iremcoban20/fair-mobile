@@ -8,12 +8,12 @@ object KimlikIslemleri {
 
     suspend fun giris(kullaniciAdi: String, parola: String) {
         val yanit = ApiIstemci.servis.giris(GirisIstegi(kullaniciAdi, parola))
-        OturumDeposu.kaydet(yanit.token, yanit.kullaniciAdi)
+        OturumDeposu.kaydet(yanit.token, yanit.kullaniciAdi, yanit.rol)
     }
 
     suspend fun kayit(kullaniciAdi: String, parola: String, kayitKodu: String) {
         val yanit = ApiIstemci.servis.kayit(KayitIstegi(kullaniciAdi, parola, kayitKodu))
-        OturumDeposu.kaydet(yanit.token, yanit.kullaniciAdi)
+        OturumDeposu.kaydet(yanit.token, yanit.kullaniciAdi, yanit.rol)
     }
 
     suspend fun cikis() {
@@ -23,6 +23,15 @@ object KimlikIslemleri {
             // Sunucuya ulaşılamasa da telefondaki oturum kapatılır
         }
         OturumDeposu.temizle()
+    }
+
+    /** Sunucudaki güncel rolü okur (yetki sonradan verilmiş olabilir). */
+    suspend fun rolYenile() {
+        try {
+            OturumDeposu.rolKaydet(ApiIstemci.servis.ben().rol)
+        } catch (e: Exception) {
+            // Bağlantı yoksa mevcut rol kalır
+        }
     }
 
     fun hataMesaji(e: Throwable): String = when (e) {

@@ -11,7 +11,7 @@ data class DurumYaniti(
     val durum: String,
     @SerializedName("son_kontrol") val sonKontrol: Double?,
     @SerializedName("son_olay") val sonOlay: SonOlay?,
-    val profil: String? = null   // PC tarafına eklenince dolacak
+    val profil: String? = null
 )
 
 data class Olay(
@@ -21,12 +21,6 @@ data class Olay(
     val bitis: Double?
 )
 
-data class Rapor(
-    val saat: Int,
-    @SerializedName("kesinti_sayisi") val kesintiSayisi: Int,
-    @SerializedName("toplam_kesinti_sn") val toplamKesintiSn: Double,
-    @SerializedName("uptime_yuzde") val uptimeYuzde: Double
-)
 data class GirisIstegi(
     @SerializedName("kullanici_adi") val kullaniciAdi: String,
     val parola: String
@@ -40,5 +34,15 @@ data class KayitIstegi(
 
 data class KimlikYaniti(
     val token: String,
-    @SerializedName("kullanici_adi") val kullaniciAdi: String
+    @SerializedName("kullanici_adi") val kullaniciAdi: String,
+    val rol: String? = null
+)
+
+data class BenYaniti(
+    @SerializedName("kullanici_adi") val kullaniciAdi: String,
+    val rol: String? = null
+)
+
+data class CozumIstegi(
+    val aciklama: String? = null
 )

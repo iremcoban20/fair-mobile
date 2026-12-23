@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fair_birincil">#2563EB</color>
+    <color name="fair_lacivert">#0F172A</color>
+    <color name="fair_lacivert_acik">#1E3A8A</color>
+    <color name="fair_arka_plan">#F1F5F9</color>
+    <color name="fair_yuzey">#FFFFFF</color>
+    <color name="fair_metin">#0F172A</color>
+    <color name="fair_metin_soluk">#64748B</color>
+    <color name="fair_cizgi">#E2E8F0</color>
+    <color name="fair_basari">#16A34A</color>
+    <color name="fair_tehlike">#DC2626</color>
+    <color name="fair_uyari">#D97706</color>
+    <color name="fair_notr">#64748B</color>
+</resources>

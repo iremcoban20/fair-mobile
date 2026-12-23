@@ -23,6 +23,8 @@ class GirisActivity : AppCompatActivity() {
         binding = ActivityGirisBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        Gorunum.kenardanKenaraAyarla(this, binding.ustAlan)
+
         binding.btnGiris.setOnClickListener { girisYap() }
         binding.txtKayitLink.setOnClickListener {
             startActivity(Intent(this, KayitActivity::class.java))

@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
-import retrofit2.http.Query
+import retrofit2.http.Path
 import java.util.concurrent.TimeUnit
 
 interface ApiService {
@@ -20,14 +20,17 @@ interface ApiService {
     @POST("auth/cikis")
     suspend fun cikis()
 
+    @GET("auth/ben")
+    suspend fun ben(): BenYaniti
+
     @GET("status")
     suspend fun durumGetir(): DurumYaniti
 
-    @GET("events")
-    suspend fun olaylariGetir(@Query("limit") limit: Int = 50): List<Olay>
+    @GET("arizalar")
+    suspend fun arizalariGetir(): List<Olay>
 
-    @GET("report")
-    suspend fun raporGetir(@Query("saat") saat: Int = 24): Rapor
+    @POST("arizalar/{id}/coz")
+    suspend fun arizaCoz(@Path("id") id: Int, @Body istek: CozumIstegi)
 }
 
 object ApiIstemci {

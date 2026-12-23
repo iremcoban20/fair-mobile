@@ -22,14 +22,23 @@ object OturumDeposu {
 
     fun kullaniciAdi(): String? = tercihler.getString("kullanici_adi", null)
 
+    fun rol(): String? = tercihler.getString("rol", null)
+
+    fun yetkiliMi(): Boolean = rol() == "yetkili"
+
     fun girisYapildi(): Boolean = token() != null
 
-    fun kaydet(token: String, kullaniciAdi: String) {
+    fun kaydet(token: String, kullaniciAdi: String, rol: String?) {
         tercihler.edit()
             .putString("token", token)
             .putString("kullanici_adi", kullaniciAdi)
+            .putString("rol", rol)
             .apply()
         _girisli.value = true
+    }
+
+    fun rolKaydet(rol: String?) {
+        tercihler.edit().putString("rol", rol).apply()
     }
 
     fun temizle() {

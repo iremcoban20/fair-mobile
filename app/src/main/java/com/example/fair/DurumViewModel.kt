@@ -10,6 +10,9 @@ class DurumViewModel : ViewModel() {
     private val _durum = MutableStateFlow<DurumYaniti?>(null)
     val durum: StateFlow<DurumYaniti?> = _durum
 
+    private val _arizalar = MutableStateFlow<List<Olay>>(emptyList())
+    val arizalar: StateFlow<List<Olay>> = _arizalar
+
     private val _hata = MutableStateFlow<String?>(null)
     val hata: StateFlow<String?> = _hata
 
@@ -23,6 +26,7 @@ class DurumViewModel : ViewModel() {
         try {
             val yanit = ApiIstemci.servis.durumGetir()
 
+            // son_kontrol değişmiyorsa servis yanıt veriyor ama izleme durmuş olabilir
             if (yanit.sonKontrol != sonGorulenKontrol) {
                 sonGorulenKontrol = yanit.sonKontrol
                 sonDegisim = SystemClock.elapsedRealtime()
@@ -30,10 +34,20 @@ class DurumViewModel : ViewModel() {
             _veriEski.value = SystemClock.elapsedRealtime() - sonDegisim > ESKI_ESIK_MS
 
             _durum.value = yanit
+            _arizalar.value = ApiIstemci.servis.arizalariGetir()
             _hata.value = null
         } catch (e: Exception) {
-            _hata.value = "Sunucuya ulaşılamıyor: ${e.message}"
+            _hata.value = KimlikIslemleri.hataMesaji(e)
         }
+    }
+
+    /** Başarılıysa null, değilse kullanıcıya gösterilecek hata mesajını döndürür. */
+    suspend fun coz(olayId: Int, aciklama: String?): String? = try {
+        ApiIstemci.servis.arizaCoz(olayId, CozumIstegi(aciklama))
+        _arizalar.value = ApiIstemci.servis.arizalariGetir()
+        null
+    } catch (e: Exception) {
+        KimlikIslemleri.hataMesaji(e)
     }
 
     companion object {
