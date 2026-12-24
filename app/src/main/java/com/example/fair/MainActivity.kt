@@ -42,7 +42,7 @@ class MainActivity : KorumaliActivity() {
         binding.btnCikis.setOnClickListener { cikisOnayi() }
 
         lifecycleScope.launch {
-            // Uygulama ekrandayken çalışır, arka plana geçince durur
+
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch { KimlikIslemleri.rolYenile() }
                 launch {

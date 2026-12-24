@@ -34,11 +34,8 @@ interface ApiService {
 }
 
 object ApiIstemci {
-    // Emülatör: 10.0.2.2 bilgisayarı gösterir.
-    // Gerçek telefon: bilgisayarın yerel IP adresi, örn. "http://192.168.1.20:8000/"
-    const val BASE_URL = "http://10.0.2.2:8000/"
+    const val BASE_URL = "http://172.20.10.4:8000/"
 
-    // Her isteğe token ekler, sunucu 401 dönerse oturumu temizler
     private val yetkiEkleyici = Interceptor { zincir ->
         val istek = zincir.request()
         val yol = istek.url.encodedPath

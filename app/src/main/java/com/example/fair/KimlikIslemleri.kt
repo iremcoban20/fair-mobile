@@ -20,12 +20,12 @@ object KimlikIslemleri {
         try {
             ApiIstemci.servis.cikis()
         } catch (e: Exception) {
-            // Sunucuya ulaşılamasa da telefondaki oturum kapatılır
+
         }
         OturumDeposu.temizle()
     }
 
-    /** Sunucudaki güncel rolü okur (yetki sonradan verilmiş olabilir). */
+
     suspend fun rolYenile() {
         try {
             OturumDeposu.rolKaydet(ApiIstemci.servis.ben().rol)

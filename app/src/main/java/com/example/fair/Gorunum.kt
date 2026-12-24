@@ -61,7 +61,7 @@ object Gorunum {
         }
     }
 
-    /** Ekranı kenardan kenara yapar, üst alanın durum çubuğunun altına girmesini sağlar. */
+
     @Suppress("DEPRECATION")
     fun kenardanKenaraAyarla(activity: Activity, ustGorunum: View) {
         WindowCompat.setDecorFitsSystemWindows(activity.window, false)

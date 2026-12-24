@@ -26,7 +26,6 @@ class DurumViewModel : ViewModel() {
         try {
             val yanit = ApiIstemci.servis.durumGetir()
 
-            // son_kontrol değişmiyorsa servis yanıt veriyor ama izleme durmuş olabilir
             if (yanit.sonKontrol != sonGorulenKontrol) {
                 sonGorulenKontrol = yanit.sonKontrol
                 sonDegisim = SystemClock.elapsedRealtime()
@@ -41,7 +40,7 @@ class DurumViewModel : ViewModel() {
         }
     }
 
-    /** Başarılıysa null, değilse kullanıcıya gösterilecek hata mesajını döndürür. */
+
     suspend fun coz(olayId: Int, aciklama: String?): String? = try {
         ApiIstemci.servis.arizaCoz(olayId, CozumIstegi(aciklama))
         _arizalar.value = ApiIstemci.servis.arizalariGetir()
